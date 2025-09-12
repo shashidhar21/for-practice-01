@@ -1,0 +1,44 @@
+steps after successfully created eks
+
+1 - sudo curl -LO https://dl.k8s.io/release/v1.29.0/bin/linux/amd64/kubectl download kubectl
+
+2 - sudo chmod +x kubectl
+
+3 - sudo mv kubectl /usr/local/bin/
+
+4 - kubectl version --client
+Client Version: v1.29.0
+
+5 - curl ifconfig.me
+ you get an ip address 54.162.197.30
+
+6 - aws eks update-cluster-config \
+    --region us-west-2 \
+    --name college-eks01 \
+    --resources-vpc-config endpointPublicAccess=true,endpointPrivateAccess=true,publicAccessCidrs=["54.162.197.30/32"]
+use this commant to configure the eks
+
+7 - ubuntu@ip-172-31-46-165:~$ aws eks describe-cluster --region us-west-2 --name college-eks01 --query "cluster.resourcesVpcConfig"
+{
+    "subnetIds": [
+        "subnet-0d0acc962630754b6",
+        "subnet-0c15773d444b6680f"
+    ],
+    "securityGroupIds": [
+        "sg-014617835b6e28dc2"
+    ],
+    "clusterSecurityGroupId": "sg-02600ecf931878477",
+    "vpcId": "vpc-06cf54542af6af813",
+    "endpointPublicAccess": true,
+    "endpointPrivateAccess": true,
+    "publicAccessCidrs": [
+        "0.0.0.0/0"
+    ]
+}
+ now we get publicaccess = true
+
+8 - aws eks update-kubeconfig --name college-eks --region ap-south-1
+   configure the cluster
+
+9 - kubectl get nodes
+finally we get our nodes
