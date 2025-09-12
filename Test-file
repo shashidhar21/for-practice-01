@@ -5,3 +5,29 @@ unzip awscliv2.zip
 sudo ./aws/install
 sudo apt update
 sudo apt install awscli -y
+
+
+# Use an official OpenJDK runtime as a parent image
+FROM openjdk:17-jdk-alpine
+
+# Set working directory in container
+WORKDIR /app
+
+# Copy the built jar file into the container
+COPY target/*.jar app.jar
+
+# Expose port your Spring Boot app runs on
+EXPOSE 8080
+
+# Run the jar file
+ENTRYPOINT ["java","-jar","app.jar"]
+
+./mvnw clean package
+or
+mvn clean package
+
+docker build -t your-dockerhub-username/springboot-app:latest .
+
+docker images
+
+docker run -d -p 8081:8081 your-dockerhub-username/springboot-app:latest
